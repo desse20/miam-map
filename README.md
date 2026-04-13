@@ -6,6 +6,12 @@ Une application de carte de nourriture interactive construite avec Angular 21, M
 
 MiamMap est une application web qui permet aux utilisateurs de parcourir une sélection de plats, de rechercher des recettes spécifiques et de visualiser les détails de chaque plat. L'application utilise les dernières technologies Angular pour offrir une expérience utilisateur fluide et réactive.
 
+## Démo
+
+Essayez l'application en ligne : **[MiamMap Demo](https://miam-map.vercel.app/)**
+
+Découvrez toutes les fonctionnalités directement depuis votre navigateur sans installation requise.
+
 ## Fonctionnalités
 
 - **Navigation intuitive** : Interface utilisateur moderne avec Material Design
@@ -34,7 +40,7 @@ Avant de commencer, assurez-vous d'avoir installé :
 
 1. Clonez le repository :
 ```bash
-git clone <repository-url>
+git clone https://github.com/desse20/miam-map.git
 cd miam-map
 ```
 
