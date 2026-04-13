@@ -1,0 +1,46 @@
+<section class="w-full mx-auto p-6">
+
+  <a [routerLink]="['/food', foodCard().id]" class="block bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 w-full group">
+
+    <!-- Image container -->
+    <div class="relative h-56 overflow-hidden bg-gray-100">
+      <img
+        [src]="foodCard().image"
+        [alt]="foodCard().name"
+        class=" w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+      />
+      <!-- Badge catégorie -->
+      <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full">
+        <span class="text-xs font-medium text-gray-700">
+          {{ foodCard().category }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Contenu -->
+    <div class="p-5 flex flex-col gap-3">
+      <h2 class="font-bold text-xl text-gray-900 line-clamp-2">
+        {{ foodCard().name }}
+      </h2>
+
+      <!-- Rating -->
+      <div class="flex items-center gap-2">
+
+        <span class="text-sm text-gray-600 font-medium">
+          {{ foodCard().rating }}
+        </span>
+      </div>
+
+      <!-- Prix et bouton -->
+      <div class="flex justify-between items-center pt-2">
+        <span class="text-xl font-bold text-orange-500">
+          {{ foodCard().price }} FCFA
+        </span>
+
+          <mat-icon class="">add_shopping_cart</mat-icon>
+
+      </div>
+    </div>
+  </a>
+
+</section>

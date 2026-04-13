@@ -1,0 +1,44 @@
+@if (isVisible()) {
+  <div 
+    class="fixed z-50 {{ getPositionClasses() }} transform transition-all duration-300 hover:scale-110"
+    [class.opacity-50]="disabled()"
+    [class.cursor-not-allowed]="disabled()"
+    [class.cursor-pointer]="!disabled()"
+  >
+    <button
+      [disabled]="disabled()"
+      (click)="onClick()"
+      class="{{ getSizeClasses() }} {{ getColorClasses() }} text-white rounded-full shadow-2xl transform transition-all duration-300 hover:shadow-3xl hover:rotate-12 focus:outline-none focus:ring-4 focus:ring-orange-300 relative overflow-hidden group"
+      [attr.aria-label]="tooltip()"
+      [attr.title]="tooltip()"
+    >
+      <!-- Shimmer effect -->
+      <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+      
+      <!-- Icon -->
+      <mat-icon 
+        class="text-white transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12"
+        [class.opacity-60]="disabled()"
+      >
+        {{ icon() }}
+      </mat-icon>
+      
+      <!-- Ripple effect -->
+      <div class="absolute inset-0 rounded-full overflow-hidden">
+        <div class="absolute inset-0 bg-white/30 transform scale-0 group-hover:scale-100 transition-transform duration-500 rounded-full"></div>
+      </div>
+    </button>
+    
+    <!-- Tooltip -->
+    @if (tooltip()) {
+      <div class="absolute bottom-full mb-2 px-3 py-1 bg-gray-900 text-white text-sm rounded-lg whitespace-nowrap transform transition-all duration-300 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 pointer-events-none"
+           [class.right-0]="position().includes('right')"
+           [class.left-0]="position().includes('left')">
+        {{ tooltip() }}
+        <div class="absolute top-full left-1/2 transform -translate-x-1/2 -mt-1">
+          <div class="border-4 border-transparent border-t-gray-900"></div>
+        </div>
+      </div>
+    }
+  </div>
+}
