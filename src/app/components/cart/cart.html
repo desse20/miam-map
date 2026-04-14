@@ -8,9 +8,9 @@
         </svg>
         Retour au menu
       </button>
-      
+
       <h1 class="text-3xl font-bold text-gray-900">Mon Panier</h1>
-      
+
       <div class="text-orange-500 font-semibold">
         {{ itemCount }} article{{ itemCount > 1 ? 's' : '' }}
       </div>
@@ -25,7 +25,7 @@
         <h2 class="text-2xl font-bold text-gray-900 mb-2">Votre panier est vide</h2>
         <p class="text-gray-600 mb-6">Ajoutez des plats délicieux à votre panier pour commencer votre commande.</p>
         <button routerLink="/" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-6 rounded-lg transition-colors">
-          Voir notre menu
+          Voir nos plats
         </button>
       </div>
     } @else {
@@ -56,17 +56,17 @@
 
                   <!-- Contrôles de quantité -->
                   <div class="flex items-center gap-2">
-                    <button (click)="updateQuantity(item, item.quantity - 1)" 
+                    <button (click)="updateQuantity(item, item.quantity - 1)"
                             class="w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center"
                             title="Diminuer la quantité">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
                       </svg>
                     </button>
-                    
+
                     <span class="w-12 text-center font-medium">{{ item.quantity }}</span>
-                    
-                    <button (click)="updateQuantity(item, item.quantity + 1)" 
+
+                    <button (click)="updateQuantity(item, item.quantity + 1)"
                             class="w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center"
                             title="Augmenter la quantité">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -92,17 +92,17 @@
         <div class="lg:col-span-1">
           <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-6">
             <h2 class="text-xl font-semibold text-gray-900 mb-4">Résumé</h2>
-            
+
             <!-- Détails des prix -->
             <div class="space-y-2 mb-4">
               <div class="flex justify-between text-gray-600">
                 <span>Sous-total</span>
                 <span>{{ totalAmount }} FCFA</span>
               </div>
-              <div class="flex justify-between text-gray-600">
+              <!-- <div class="flex justify-between text-gray-600">
                 <span>Livraison</span>
                 <span>Gratuite</span>
-              </div>
+              </div> -->
               <div class="border-t pt-2 mt-2">
                 <div class="flex justify-between text-xl font-bold text-gray-900">
                   <span>Total</span>
@@ -112,7 +112,7 @@
             </div>
 
             <!-- Bouton de commande -->
-            <button (click)="orderCart()" 
+            <button (click)="orderCart()"
                     class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-lg transition-colors">
               Commander via WhatsApp
             </button>

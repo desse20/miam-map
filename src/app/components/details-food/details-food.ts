@@ -1,13 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { FoodingService } from '../../services/food/fooding-service';
+import { FoodingService } from '../../services/food/fooding.service';
 import { FoodCardInfo } from '../../food-card';
 import { OrderService } from '../../services/order/order.service';
+import { Cart } from "../cart/cart";
+import { CartIcon } from "../cart-icon/cart-icon";
 
 @Component({
   selector: 'app-details-food',
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, Cart, CartIcon],
   templateUrl: './details-food.html',
 })
 export class DetailsFood implements OnInit {

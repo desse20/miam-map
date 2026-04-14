@@ -2,7 +2,7 @@ import { FoodCardInfo } from '../../food-card';
 import { Component, inject } from '@angular/core';
 import { MatIcon } from "@angular/material/icon";
 import { FoodCard } from '../food-card/food-card';
-import { FoodingService } from '../../services/food/fooding-service';
+import { FoodingService } from '../../services/food/fooding.service';
 import { FormsModule } from '@angular/forms';
 import { CartIcon } from '../cart-icon/cart-icon';
 @Component({

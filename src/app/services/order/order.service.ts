@@ -1,5 +1,7 @@
+import { LocalstorageService } from '../localstorage/localstorage.service';
 import { Injectable } from '@angular/core';
 import { FoodCardInfo } from '../../food-card';
+import { BehaviorSubject } from 'rxjs';
 
 export interface CartItem extends FoodCardInfo {
   quantity: number;
@@ -11,8 +13,34 @@ export interface CartItem extends FoodCardInfo {
 export class OrderService {
   private whatsappNumber: string = '+2290198181307'; // Numéro WhatsApp à configurer
   private cart: CartItem[] = [];
+  private readonly CART_KEY = 'miam_map_cart'; // Clé constante pour le localStorage
+  private cartSubject = new BehaviorSubject<CartItem[]>([]);
+  public cart$ = this.cartSubject.asObservable();
 
-  constructor() {}
+  constructor( private LocalstorageService: LocalstorageService ) {
+    this.loadCart(); // Charger le panier depuis localStorage au démarrage
+  }
+
+  // Charger le panier depuis localStorage
+  private loadCart(): void {
+    const savedCart = this.LocalstorageService.getItem<CartItem[]>(this.CART_KEY);
+    if (savedCart) {
+      this.cart = savedCart;
+      console.log('Panier chargé depuis localStorage:', this.cart);
+    }
+    this.notifyCartChange();
+  }
+
+  // Sauvegarder le panier dans localStorage
+  private saveCart(): void {
+    this.LocalstorageService.setItem(this.CART_KEY, this.cart);
+    this.notifyCartChange();
+  }
+
+  // Notifier les changements du panier
+  private notifyCartChange(): void {
+    this.cartSubject.next([...this.cart]);
+  }
 
   // Gestion du panier
   addToCart(food: FoodCardInfo, quantity: number = 1): void {
@@ -23,12 +51,13 @@ export class OrderService {
     } else {
       this.cart.push({ ...food, quantity });
     }
-
+    this.saveCart(); // Sauvegarder automatiquement le panier
     console.log('Ajouté au panier:', food.name, 'Quantité:', quantity);
   }
 
   removeFromCart(foodId: number): void {
     this.cart = this.cart.filter(item => item.id !== foodId);
+    this.saveCart(); // Sauvegarder automatiquement le panier
     console.log('Retiré du panier, ID:', foodId);
   }
 
@@ -39,6 +68,7 @@ export class OrderService {
         this.removeFromCart(foodId);
       } else {
         item.quantity = quantity;
+        this.saveCart(); // Sauvegarder automatiquement le panier
       }
     }
   }
@@ -57,7 +87,9 @@ export class OrderService {
 
   clearCart(): void {
     this.cart = [];
+    this.LocalstorageService.removeItem(this.CART_KEY); // Vider le localStorage
     console.log('Panier vidé');
+    this.notifyCartChange();
   }
 
   // Commander un plat directement via WhatsApp

@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { OrderService, CartItem } from '../../services/order/order.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-cart',
@@ -9,15 +10,27 @@ import { OrderService, CartItem } from '../../services/order/order.service';
   templateUrl: './cart.html',
   styleUrl: './cart.css'
 })
-export class Cart implements OnInit {
+export class Cart implements OnInit, OnDestroy {
   cartItems: CartItem[] = [];
   totalAmount: number = 0;
   itemCount: number = 0;
+  private cartSubscription: Subscription | null = null;
 
   constructor(private orderService: OrderService) {}
 
   ngOnInit(): void {
     this.loadCart();
+    // S'abonner aux changements du panier
+    this.cartSubscription = this.orderService.cart$.subscribe(() => {
+      this.loadCart();
+    });
+  }
+
+  ngOnDestroy(): void {
+    // Se désabonner pour éviter les fuites de mémoire
+    if (this.cartSubscription) {
+      this.cartSubscription.unsubscribe();
+    }
   }
 
   loadCart(): void {
@@ -28,18 +41,18 @@ export class Cart implements OnInit {
 
   updateQuantity(item: CartItem, newQuantity: number): void {
     this.orderService.updateQuantity(item.id, newQuantity);
-    this.loadCart();
+    // Plus besoin d'appeler loadCart() manuellement, l'abonnement s'en charge
   }
 
   removeFromCart(itemId: number): void {
     this.orderService.removeFromCart(itemId);
-    this.loadCart();
+    // Plus besoin d'appeler loadCart() manuellement, l'abonnement s'en charge
   }
 
   clearCart(): void {
     if (confirm('Êtes-vous sûr de vouloir vider votre panier ?')) {
       this.orderService.clearCart();
-      this.loadCart();
+      // Plus besoin d'appeler loadCart() manuellement, l'abonnement s'en charge
     }
   }
 
